@@ -14,10 +14,11 @@ import TransactionDetail from "./pages/TransactionDetail";
 import "@near-wallet-selector/modal-ui/styles.css";
 import { SetupParams, WalletSelectorProvider } from "@near-wallet-selector/react-hook";
 import { setupMeteorWallet } from "@near-wallet-selector/meteor-wallet";
+import { setupHotWallet } from "@near-wallet-selector/hot-wallet";
 
 const config: SetupParams = {
   network: "mainnet",
-  modules: [setupMeteorWallet()],
+  modules: [setupMeteorWallet(), setupHotWallet()],
   createAccessKeyFor: import.meta.env.VITE_MULTISIG_CONTRACT,
 };
 
