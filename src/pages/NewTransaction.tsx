@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Loader2 } from "lucide-react";
-import { useWalletSelector } from "@near-wallet-selector/react-hook";
+import { useNearWallet } from "@/hooks/use-near-wallet";
 
 // Import your NEAR SDK functions
 import {
@@ -28,7 +28,7 @@ export default function NewTransaction() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
-  const { callFunction } = useWalletSelector();
+  const { callFunction } = useNearWallet();
   const navigate = useNavigate();
 
   // Transfer fields

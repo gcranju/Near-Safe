@@ -11,16 +11,7 @@ import Transactions from "./pages/Transactions";
 import NotFound from "./pages/NotFound";
 import MultisigPage from "./pages/MultisigPage";
 import TransactionDetail from "./pages/TransactionDetail";
-import "@near-wallet-selector/modal-ui/styles.css";
-import { SetupParams, WalletSelectorProvider } from "@near-wallet-selector/react-hook";
-import { setupMeteorWallet } from "@near-wallet-selector/meteor-wallet";
-import { setupHotWallet } from "@near-wallet-selector/hot-wallet";
-
-const config: SetupParams = {
-  network: "mainnet",
-  modules: [setupMeteorWallet(), setupHotWallet()],
-  createAccessKeyFor: import.meta.env.VITE_MULTISIG_CONTRACT,
-};
+import { NearWalletProvider } from "@/hooks/use-near-wallet";
 
 const queryClient = new QueryClient();
 
@@ -49,7 +40,7 @@ const AppContent = () => {
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <WalletSelectorProvider config={config}>
+    <NearWalletProvider>
       <TooltipProvider>
         <Toaster />
         <Sonner />
@@ -59,7 +50,7 @@ const App = () => (
           </SidebarProvider>
         </BrowserRouter>
       </TooltipProvider>
-    </WalletSelectorProvider>
+    </NearWalletProvider>
   </QueryClientProvider>
 );
 

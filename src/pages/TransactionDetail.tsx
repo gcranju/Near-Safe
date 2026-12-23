@@ -25,7 +25,7 @@ import {
   Proposal,
   Vote,
 } from "@/context/Near";
-import { useWalletSelector } from "@near-wallet-selector/react-hook";
+import { useNearWallet } from "@/hooks/use-near-wallet";
 
 function formatNearTime(nano: string) {
   const ms = Number(nano) / 1_000_000;
@@ -55,7 +55,7 @@ export default function NearTransactionDetail() {
   const [proposal, setProposal] = useState<Proposal | null>(null);
   const [loading, setLoading] = useState(true);
   const [voting, setVoting] = useState(false);
-  const { callFunction, signedAccountId } = useWalletSelector();
+  const { callFunction, signedAccountId } = useNearWallet();
 
   useEffect(() => {
     (async () => {

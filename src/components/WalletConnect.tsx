@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Wallet, Copy, LogOut, ChevronDown } from 'lucide-react';
-import { useWalletSelector } from "@near-wallet-selector/react-hook";
+import { useNearWallet } from "@/hooks/use-near-wallet";
 import { useToast } from "@/hooks/use-toast";
 
 export const WalletConnect = () => {
@@ -8,7 +8,7 @@ export const WalletConnect = () => {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
-  const { signIn, signOut, signedAccountId } = useWalletSelector();
+  const { signIn, signOut, signedAccountId } = useNearWallet();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
